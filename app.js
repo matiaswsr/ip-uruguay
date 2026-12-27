@@ -157,8 +157,8 @@ async function actualizar(todo) {
   } catch (e) {
     console.warn('Actualización fallida:', e);
     $('estado').textContent = `Datos del ${fecha(version)}. No se pudo comprobar si hay una versión más reciente.`;
-    avisar(navigator.onLine === false ? 'No tienes conexión a internet' : hayNueva ? 'Hay datos nuevos, pero no se pudieron cargar' : 'No se pudo consultar a LACNIC',
-      `Estás viendo los datos guardados del ${fecha(version)}, ${antiguedad()}. La página funciona, pero podrían faltar cambios recientes. Vuelve a intentarlo con el botón «Buscar actualización».`);
+    avisar(navigator.onLine === false ? 'Sin conexión a internet' : hayNueva ? 'Hay datos nuevos, pero no se pudieron cargar' : 'No se pudo consultar a LACNIC',
+      `Se muestran los datos guardados del ${fecha(version)}, ${antiguedad()}. La página funciona, pero podrían faltar cambios recientes. Se puede reintentar con el botón «Buscar actualización».`);
     return false;
   } finally { $('recargar').disabled = false; }
 }
@@ -189,7 +189,7 @@ $('copiar').onclick = async () => {
 $('consulta').onsubmit = e => {
   e.preventDefault();
   const t = $('ip').value.trim(), r = N.buscar(filas, t);
-  $('respuesta').textContent = !r.valida ? 'Escribe una dirección IPv4 o IPv6 válida, sin máscara.'
+  $('respuesta').textContent = !r.valida ? 'Ingresar una dirección IPv4 o IPv6 válida, sin máscara.'
     : r.fila?.pais === 'UY' ? `Sí. ${t} pertenece a ${N.redes(r.fila).join(', ')}${titular(r.fila) ? `, de ${titular(r.fila)}` : ''}, registrada en Uruguay.`
     : r.fila ? `No. ${t} está registrada en ${pais(r.fila.pais)}.`
     : `No. ${t} no está en los bloques registrados en Uruguay.`;

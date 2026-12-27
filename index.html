@@ -120,15 +120,16 @@
   </section>
 
   <section id="datos" class="tarjeta space-y-4">
-    <h2>De dónde salen los datos y cómo actualizarlos</h2>
+    <h2>De dónde salen los datos y cómo se actualizan</h2>
     <ul class="list-disc space-y-2 pl-5">
       <li>LACNIC publica a diario un <a class="enlace" href="https://ftp.lacnic.net/pub/stats/lacnic/" target="_blank" rel="noopener">archivo con todas sus asignaciones</a>. Cada línea indica país, tipo, inicio del bloque, tamaño, fecha y estado.</li>
-      <li>Al abrirse, esta página compara el MD5 de su copia con el de LACNIC. Si cambió, descarga la versión nueva (unos 5&nbsp;MB) y muestra las diferencias.</li>
-      <li>Para renovar la copia local, los titulares y los prefijos externos, ejecuta <code>node actualizar.mjs</code> en la carpeta del sitio.</li>
+      <li>Al abrirse, el sitio compara el MD5 de su copia con el de LACNIC. Si cambió, descarga la versión nueva (unos 5&nbsp;MB) y muestra las diferencias.</li>
+      <li>La copia guardada, los titulares y los prefijos externos se renuevan automáticamente una vez por mes.</li>
+      <!-- <li>Para renovar la copia guardada de forma manual, ejecutar <code>node actualizar.mjs</code> en la carpeta del sitio.</li> -->
     </ul>
     <h3 class="pt-2 font-semibold text-celeste">¿Qué significa «Consultar en RDAP»?</h3>
     <p>RDAP es el servicio público que informa quién tiene registrada una IP o una red; es el sucesor de WHOIS. De ahí salen los nombres de los titulares, porque el archivo diario de LACNIC no los incluye.</p>
-    <p>El enlace «Consultar en RDAP» aparece en la columna Titular cuando esta página no tiene guardado el nombre, algo habitual en los demás países. Al abrirlo verás la ficha del bloque en LACNIC, en formato JSON: el nombre del titular está en <code>entities</code>, en la entrada con el rol <code>registrant</code>, junto a <code>fn</code>.</p>
+    <p>El enlace «Consultar en RDAP» aparece en la columna Titular cuando el sitio no tiene guardado el nombre, algo habitual en los demás países. El enlace abre la ficha del bloque en LACNIC, en formato JSON: el nombre del titular se encuentra en <code>entities</code>, en la entrada con el rol <code>registrant</code>, junto a <code>fn</code>.</p>
   </section>
 </main>
 <footer class="border-t border-borde bg-hondo">
