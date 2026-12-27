@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Direcciones IP de Uruguay</title>
+<meta name="description" content="Bloques IPv4, IPv6 y sistemas autónomos registrados en Uruguay, según LACNIC.">
+<script src="tailwind.js"></script>
+<link rel="icon" href="bandera.svg" type="image/svg+xml">
+<style>
+  @font-face { font-family:Sora; src:url(fuentes/sora.woff2) format("woff2"); font-weight:400 800; font-display:swap; }
+  @font-face { font-family:Figtree; src:url(fuentes/figtree.woff2) format("woff2"); font-weight:400 700; font-display:swap; }
+  @font-face { font-family:"JetBrains Mono"; src:url(fuentes/jetbrains-mono.woff2) format("woff2"); font-weight:400 600; font-display:swap; }
+</style>
+<style type="text/tailwindcss">
+  @theme {
+    --font-sans: Figtree, system-ui, sans-serif; --font-titulo: Sora, system-ui, sans-serif; --font-mono: "JetBrains Mono", ui-monospace, monospace;
+    --color-marino: #081228; --color-panel: #0f1f40; --color-hondo: #0a1834; --color-borde: #223d6e;
+    --color-bandera: #0038a8; --color-celeste: #7cc4f5; --color-celeste-vivo: #4fabeb; --color-sol: #fcd116; --color-tenue: #b4c6e0;
+  }
+  :root { color-scheme: dark; --superficie:#0f1f40; --serie:#4a9fe0; --destacado:#fcd116; --grilla:#223d6e; --tinta2:#b4c6e0; }
+  @layer base {
+    html { @apply scroll-smooth; scroll-padding-top: 5rem; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    table { font-variant-numeric: tabular-nums; }
+  }
+  @layer components {
+    .portada { background: linear-gradient(115deg, #0a1b45 0%, var(--color-bandera) 75%, #0b50c4 100%); }
+    .tarjeta { @apply rounded-2xl border border-borde bg-panel p-5 sm:p-7; }
+    .campo { @apply h-11 rounded-xl border border-celeste/40 bg-hondo px-3.5 text-white transition-colors placeholder:text-tenue/70 hover:border-celeste; }
+    .boton { @apply inline-flex h-11 cursor-pointer items-center justify-center rounded-xl bg-celeste px-5 font-semibold text-marino transition-colors hover:bg-celeste-vivo active:translate-y-px disabled:cursor-default disabled:opacity-50; }
+    .boton-linea { @apply inline-flex h-11 cursor-pointer items-center justify-center rounded-xl border border-celeste/50 px-5 font-semibold text-celeste transition-colors hover:border-celeste hover:bg-celeste/15 active:translate-y-px disabled:cursor-default disabled:opacity-50; }
+    .suave { @apply text-tenue; }
+    h1, h2, h3 { @apply font-titulo; text-wrap: balance; }
+    h2 { @apply text-xl font-semibold tracking-tight text-celeste sm:text-2xl; }
+    a.enlace, td a { @apply text-celeste underline decoration-celeste/40 underline-offset-4 transition-colors hover:decoration-celeste; }
+    code { @apply rounded-md bg-hondo px-1.5 py-0.5 font-mono text-[0.88em] text-celeste; }
+    :focus-visible { @apply outline-2 outline-offset-2 outline-sol; }
+  }
+</style>
+</head>
+<body class="bg-marino font-sans text-white antialiased">
+<nav aria-label="Secciones" class="sticky top-0 z-20 border-b border-borde bg-marino/90 backdrop-blur">
+  <div class="mx-auto flex h-14 max-w-6xl items-center justify-between gap-6 px-4">
+    <a href="#inicio" class="flex shrink-0 items-center gap-2.5 font-titulo font-semibold"><img src="bandera.svg" alt="" width="30" height="20" class="rounded-sm"><span class="max-sm:sr-only">IP Uruguay</span></a>
+    <div class="flex gap-4 text-sm sm:gap-5 text-tenue *:whitespace-nowrap *:transition-colors *:hover:text-celeste">
+      <a href="#listado">Listado</a><a href="#graficos">Gráficos</a><a href="#cobertura">Cobertura</a><a href="#datos">Datos</a>
+    </div>
+  </div>
+</nav>
+<header id="inicio" class="portada">
+  <div class="mx-auto max-w-6xl px-4 pb-24 pt-12 sm:pt-16">
+    <div class="flex items-center justify-between gap-10">
+      <div class="min-w-0 space-y-5">
+        <h1 class="text-4xl font-bold leading-tight tracking-tight text-[#cfe9fc] sm:text-5xl">Direcciones IP de <span class="text-sol">Uruguay</span></h1>
+        <p class="max-w-2xl text-lg text-[#dbe7f8]">Bloques IPv4, IPv6 y sistemas autónomos (ASN) que LACNIC, el registro de América Latina y el Caribe, tiene inscritos con el país UY.</p>
+      </div>
+      <img src="bandera.svg" alt="Bandera de Uruguay" width="240" height="160" class="hidden h-auto w-44 shrink-0 rounded-xl shadow-2xl shadow-marino/60 ring-1 ring-white/70 sm:block lg:w-60">
+    </div>
+    <form id="consulta" class="mt-9 max-w-2xl space-y-3">
+      <label for="ip" class="block font-semibold">¿Esta IP es de Uruguay?</label>
+      <div class="flex flex-col gap-3 sm:flex-row">
+        <input id="ip" class="campo h-13 grow font-mono text-lg" placeholder="167.56.10.20" autocomplete="off" spellcheck="false">
+        <button class="boton h-13 px-7">Consultar</button>
+      </div>
+      <p id="respuesta" role="status" class="min-h-6 font-medium"></p>
+    </form>
+  </div>
+</header>
+<main class="mx-auto -mt-14 max-w-6xl space-y-8 px-4 pb-16">
+  <section id="resumen" aria-label="Resumen" class="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4"></section>
+
+  <div class="flex flex-wrap items-center justify-between gap-3">
+    <p id="estado" role="status" class="suave text-sm"></p>
+    <button id="recargar" class="boton-linea h-10 text-sm">Buscar actualización</button>
+  </div>
+  <div id="aviso" role="alert" class="rounded-2xl border border-sol/70 bg-sol/10 p-5" hidden></div>
+  <div id="cambios" class="tarjeta" hidden></div>
+
+  <section id="listado" class="tarjeta space-y-5">
+    <h2>Listado y descarga</h2>
+    <div class="flex flex-wrap items-end gap-3 text-sm">
+      <label class="grid gap-1">País<select id="pais" class="campo"></select></label>
+      <label class="grid gap-1">Tipo<select id="tipo" class="campo">
+        <option value="ipv4">IPv4</option><option value="ipv6">IPv6</option><option value="asn">ASN</option><option value="">Todos</option></select></label>
+      <label class="grid grow gap-1">Filtrar<input id="filtro" class="campo" placeholder="Red, titular o año"></label>
+      <label class="grid gap-1">Formato<select id="formato" class="campo">
+        <option value="txt">Lista CIDR (.txt)</option><option value="csv">Tabla (.csv)</option><option value="json">JSON</option><option value="ipset">ipset (Linux)</option><option value="nft">nftables (Linux)</option></select></label>
+      <button id="descargar" class="boton">Descargar</button>
+      <button id="copiar" class="boton-linea">Copiar redes</button>
+    </div>
+    <p id="cuenta" role="status" class="suave text-sm"></p>
+    <div class="max-h-[34rem] overflow-auto rounded-xl border border-borde">
+      <table class="w-full text-left text-sm">
+        <thead class="sticky top-0 bg-hondo text-celeste *:*:font-semibold *:*:whitespace-nowrap *:*:px-4 *:*:py-3"><tr class="border-b border-borde">
+          <th>Red</th><th>Titular</th><th class="text-right">Direcciones IPv4</th><th>Fecha</th><th>Estado</th></tr></thead>
+        <tbody id="filas"></tbody>
+      </table>
+    </div>
+    <button id="mas" class="boton-linea text-sm" hidden>Mostrar más</button>
+  </section>
+
+  <div id="graficos" class="grid gap-8 lg:grid-cols-2">
+    <section class="tarjeta space-y-4"><h2>IPv4 por titular en Uruguay</h2><div id="titulares"></div></section>
+    <section class="tarjeta space-y-4"><h2>IPv4 por país en LACNIC</h2><div id="paises"></div></section>
+  </div>
+
+  <section class="tarjeta space-y-3">
+    <h2>IPv4 uruguayas vigentes, según su fecha de registro</h2>
+    <p class="suave text-sm">Acumulado por año de los bloques que siguen registrados hoy; no incluye los que se devolvieron o transfirieron.</p>
+    <div id="historia" class="relative"></div>
+    <details class="text-sm"><summary class="cursor-pointer">Ver los datos en tabla</summary><div id="historiaTabla" class="mt-2 max-h-72 overflow-auto"></div></details>
+  </section>
+
+  <section id="cobertura" class="tarjeta space-y-4">
+    <h2>¿Están todas?</h2>
+    <p>Están todos los bloques que LACNIC tiene registrados en Uruguay. Eso indica dónde está inscrito el bloque, no dónde se usa cada IP: un titular uruguayo puede usarlo en otro país, y una red que opera en Uruguay puede usar bloques inscritos afuera.</p>
+    <p>Estos son los prefijos IPv4 que redes uruguayas anunciaban en internet y que no figuran como UY. Provienen de RIPEstat y corresponden a la copia local de los datos:</p>
+    <ul id="externos" class="grid gap-1 text-sm sm:grid-cols-2 lg:grid-cols-3"></ul>
+  </section>
+
+  <section id="datos" class="tarjeta space-y-4">
+    <h2>De dónde salen los datos y cómo actualizarlos</h2>
+    <ul class="list-disc space-y-2 pl-5">
+      <li>LACNIC publica a diario un <a class="enlace" href="https://ftp.lacnic.net/pub/stats/lacnic/" target="_blank" rel="noopener">archivo con todas sus asignaciones</a>. Cada línea indica país, tipo, inicio del bloque, tamaño, fecha y estado.</li>
+      <li>Al abrirse, esta página compara el MD5 de su copia con el de LACNIC. Si cambió, descarga la versión nueva (unos 5&nbsp;MB) y muestra las diferencias.</li>
+      <li>Para renovar la copia local, los titulares y los prefijos externos, ejecuta <code>node actualizar.mjs</code> en la carpeta del sitio.</li>
+    </ul>
+    <h3 class="pt-2 font-semibold text-celeste">¿Qué significa «Consultar en RDAP»?</h3>
+    <p>RDAP es el servicio público que informa quién tiene registrada una IP o una red; es el sucesor de WHOIS. De ahí salen los nombres de los titulares, porque el archivo diario de LACNIC no los incluye.</p>
+    <p>El enlace «Consultar en RDAP» aparece en la columna Titular cuando esta página no tiene guardado el nombre, algo habitual en los demás países. Al abrirlo verás la ficha del bloque en LACNIC, en formato JSON: el nombre del titular está en <code>entities</code>, en la entrada con el rol <code>registrant</code>, junto a <code>fn</code>.</p>
+  </section>
+</main>
+<footer class="border-t border-borde bg-hondo">
+  <p class="mx-auto flex max-w-6xl items-center justify-center gap-3 px-4 py-7 text-sm text-tenue">
+    <img src="bandera.svg" alt="Bandera de Uruguay" width="27" height="18" class="rounded-sm">
+    <span>Desarrollado por <strong class="font-semibold text-white">Matias Santos</strong>, <span id="anio">2026</span></span>
+  </p>
+</footer>
+<div id="globo" class="pointer-events-none fixed z-10 rounded-xl border border-celeste/60 bg-hondo px-3 py-2 text-sm shadow" hidden></div>
+<script src="nucleo.js"></script>
+<script src="datos.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
